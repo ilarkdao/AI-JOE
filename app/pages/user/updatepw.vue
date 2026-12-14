@@ -1,5 +1,5 @@
 <template>
-<div px-10 pt-5>
+<div class="card" p-t-10 p-b-30>
    <h4 pb-4 text-xl text-gray-500 text-center> 修改密码 </h4>
    <n-form w-80 block outline-none mx-auto ref="formRef" :model="form" :rules="rules" size="large">
     <n-form-item :show-label="false" path="username" >

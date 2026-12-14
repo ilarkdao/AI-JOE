@@ -1,8 +1,12 @@
 <template>
-<div px-2 lg:px-20 pt-5 pb-8>
+<div>
   <div v-if="images">
-    <div v-for="(item,index) in images" :key="index" :id=item._id textBox>
-        <div flex ><div ml-auto px-1 hover:bg-red @click="deleteImage(item._id)">X</div></div>
+    <div v-for="(item,index) in images" :key="index" :id=item._id class="card">
+        <div flex >
+          <div ml-auto px-1 hover:bg-red @click="deleteImage(item._id)" title="删除图片">
+            <div  class="i-mdi-delete-outline" />
+          </div>
+        </div>
         <div v-for="(itemimg, index2) in item.img_url" :key="index2" inline mr-4>
           <n-image
               width="200" 
@@ -14,15 +18,16 @@
         <div>时间： {{ TimesToLocal(item.created) }}</div>
     </div>
   </div>
-  <div v-if="!images && !loadingFlag">暂时还没有图片</div>
-  <div text-center v-if="loadingFlag"><img :src="loading" alt="ai joe loading"></div>
+  <div v-if="!images && !show">暂时还没有图片</div>
+  <!-- <div text-center v-if="loadingFlag"><img :src="loading" alt="ai joe loading"></div> -->
+  <div class="loadtop" v-if="show"><n-spin size="large" /></div>
   <div text-center><n-button @click="more" v-if="moreFlag" strong secondary>更多</n-button></div>
 </div>
 </template>
 
 <script setup>
-import { NImage, NButton, createDiscreteApi } from "naive-ui"
-import loading from '/loading.gif'
+import { NImage, NButton, createDiscreteApi, NSpin } from "naive-ui"
+// import loading from '/loading.gif'
 let { message } = createDiscreteApi(["message"])
 const token = useCookie('token')
 definePageMeta({
@@ -34,7 +39,8 @@ let temp = []
 let skip = 20
 let skipNum = ref(0)
 let moreFlag = ref(false)
-let loadingFlag = ref(true)
+// let loadingFlag = ref(true)
+let show = ref(true)
 
 //获取图片
 const getImages = async () => { 
@@ -55,7 +61,7 @@ const getImages = async () => {
 
   // console.log(666, "history", data.value)
   if(data.value.images.length == 0){  //没有图片
-    loadingFlag.value = false
+    show.value = false
     return
   }
 
@@ -63,7 +69,7 @@ const getImages = async () => {
     temp.push(data.value.images[i])
   }
   images.value = temp
-  loadingFlag.value = false
+  show.value = false
   
   if(data.value.images.length < skip){
     moreFlag.value = false
@@ -90,7 +96,7 @@ const deleteImage = async (imageId) => {
 }
 
 const more = async () => {
-  loadingFlag.value = true
+  show.value = true
   moreFlag.value = false
   skipNum.value += skip
   let { data,  error } = await getHttp('/imageapi/images/'+skipNum.value, token.value)
@@ -104,7 +110,7 @@ const more = async () => {
     temp.push(data.value.images[i])
   }
   images.value = temp
-  loadingFlag.value = false
+  show.value = false
   moreFlag.value = true
 
   if(data.value.images.length < skip){

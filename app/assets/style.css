@@ -1,126 +1,540 @@
-#app2 {
-  height: 88vh;
-  /* background: #343541; */
+/* Reset & General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #faf9f6;  /*Off-white / light gray main background */
+  /* color: #333333; */
+  color: #4b4a4a;
+  /* font-size: 16px; */
+  font-size: 1.1rem;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Layout Container */
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 240px;
+  background-color: #f5f4f0; /* Slightly darker shade for sidebar */
+  border-right: 1px solid #e8e6e1;
   display: flex;
   flex-direction: column;
-	margin: 0 auto; 
+  padding: 12px 10px;
+  gap: 2px;
+  height: 100vh;
 }
-#appcode {
-  margin-top: 1.2rem;
-  padding: 2rem;
-  height: 90vh;
-  background: white;
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 4px 12px;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+}
+
+.brand-logo img {
+  height: 2.6rem;
+  margin-right: 8px;
+}
+
+.nav-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
-#chat_container {
-  flex: 1;
-  width: 100%;
-  height: 90%;
-  overflow-y: scroll;
+
+.nav-item {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  padding-bottom: 5px;
-  scroll-behavior: smooth; 
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
-/* hides scrollbar */
-#chat_container::-webkit-scrollbar {
-  display: none;
+
+.nav-item:hover {
+  background-color: #eae8e1;
 }
-.wrapper {
-  width: 98%;
-  padding: 7px;
+
+.nav-item.active {
+  background-color: #eae8e1;
+  color: #1a1a1a;
+  font-weight: 500;
 }
-.ai {
-  /* background: #ebf0f1; */
-  background: #f3f4f6; 
-}
-.chat {
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 5px;	
-}
-.profile {
-  width: 36px;
-  height: 36px;
-  border-radius: 5px;
-  display: flex;
+
+.nav-item img {
+  width: 30px;
+  height: 30px;
+  /* display: inline-flex; */
+  align-items: center;
   justify-content: center;
+}
+
+/* 任务栏 */
+.task-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  color: #4a4a4a;
+}
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  max-height: 20rem;    /* 高度上限 100px，防止内容无限撑破布局 */
+  overflow-y: auto;    /* 内容超出时出现纵向滚动条 */
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.task-item:hover {
+  background-color: #eae8e1;
+}
+
+.task-item.active {
+  background-color: #eae8e1;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.del-item{
+  margin-right: 1rem;
+  cursor: pointer;
+}
+.del-item:hover{
+  background-color: rgb(233, 167, 167);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background-color: #e8e6e1;
+  margin: 8px 0;
+}
+
+.search-box-item {
+  background-color: #eae8e1;
+  border-radius: 8px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+/* Header */
+.header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px;
+  gap: 16px;
+}
+
+.header-info-badge {
+  background-color: #efede7;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #efede7;
+  padding: 4px 12px 4px 4px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+ 
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #8c9eff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+}
+
+
+/* 输入框架部分 */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px 100px 20px;
+}
+
+.welcome-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Interactive Input Box */
+.input-box-wrapper {
+  /* width: 100%; */
+  max-width: 680px;
+  width: calc(100% - 40px);
+  background: linear-gradient(to top, #f9f9f7 70%, rgba(249,249,247,0));
+  border: 1px solid #e2e0d8;
+  border-radius: 16px;
+  padding: 30px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  resize: none;
+
+}
+
+.chat-input::placeholder {
+  color: #a09e98;
+}
+
+.chat-input:disabled { 
+  cursor: not-allowed;
+}
+
+.input-actions {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
-.profile img {
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
-}
-.message {
-  flex: 1;
-  max-width: 100%;
-  overflow-x: scroll;
-  /*
-   * white space refers to any spaces, tabs, or newline characters that are used to format the CSS code
-   * specifies how white space within an element should be handled. It is similar to the "pre" value, which tells the browser to treat all white space as significant and to preserve it exactly as it appears in the source code.
-   * The pre-wrap value allows the browser to wrap long lines of text onto multiple lines if necessary.
-   * The default value for the white-space property in CSS is "normal". This tells the browser to collapse multiple white space characters into a single space, and to wrap text onto multiple lines as needed to fit within its container.
-  */
-  white-space: pre-wrap; 
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
 
-/* hides scrollbar */
-.message::-webkit-scrollbar {
-  display: none;
-}
-form {
-  width: 100%;
-  margin: 0 auto;
-  outline: 1px solid rgb(129, 128, 128);
+.tool-icons {
   display: flex;
-  flex-direction: row;
-  gap: 10px;	
+  gap: 16px;
+  align-items: center;
 }
 
-textarea {
-  width: 100%;
-  font-size: 18px;
-  padding: 10px;
-  background: transparent;
-  border-radius: 5px;
-  border: none;
-  outline: none;
-	
+.agentbutton{
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-textarea[disabled]{
-	background: transparent;
-	cursor:wait;
-}
-button {
-  outline: 0;
-  border: 0;
+
+.agenttype {
+  width: 13.5rem;
+  margin-right: 0.6rem;
   cursor: pointer;
-  background: transparent;
+  color: #666;
+  outline: none;
+  transition: background-color 0.2s, color 0.2s;
 }
-button[disabled]{
-	cursor:wait;
+
+.n-base-selection .n-base-selection-label .n-base-selection-input {
+  background-color: #faf9f6 !important;
 }
-form img {
-  width: 30px;
-  height: 20px;
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #757575;
+  font-size: 16px;
+  transition: color 0.2s;
 }
- @media only screen and (max-width:768px) {
-  #app2{
-		 width: 98%;
-		 height: 88vh;
-	 }	 
-  #appcode {
-    margin-top: 1rem;
-    padding: 0.5rem;
-  }
+
+.icon-btn:hover {
+  color: #1a1a1a;
+}
+
+.send-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  /* background-color: #e5e3dc; */
+  /* background-color: #e7e6e3 !important; */
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+}
+
+.send-btn:hover {
+  background-color: #b5b5b5;
+  color: #ffffff;
+}
+
+.send-btn:disabled {
+  background-color: #fecfcf;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+/* 用户头像 */
+.user-option {
+  position: absolute;
+  /* position: fixed; */
+  /* margin-top: 86vh; */
+  bottom: 0;
+  left: 0;
+  width: 240px;
+  font-size: 2rem;
+  /* background: white; */
+  padding: 30px 0;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  /* pointer-events: none; 让渐变背景不阻挡点击，子元素重新开启 */
+  /* z-index: 1000; */
+
+}
+
+.error-style {
+  display: flex;
+  width: 100vw;
+  justify-content: center;
+  margin: 5rem auto;
+}
+
+
+/* sidebar底部个人信息栏 */
+.userdiv {
+  /* margin-bottom: -0.5rem; */
+  text-align: center;
+}
+
+.sideuser-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  /* border-radius: 9999px; */
+  /* cursor: pointer; */
+  transition: background-color 0.2s;
+}
+
+.sideuser-center{
+  /* display: flex; */
+  /* align-items: center; */
+  padding: 1px;
+  margin-top: -0.5rem;
+  transition: background-color 0.2s;
+}
+
+.sideuser-item{
+  margin-right: 0.5rem;
+}
+
+.sideuser-info-group {
+  display: flex;
+  align-items: center;
+}
+
+.sideavatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #d8c39d;
+  /* background-color: #e1ded9 !important; */
+  margin-right: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.sideuser-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.sideuser-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.sideuser-handle {
+  font-size: 14px;
+  color: #536471;
+  line-height: 18px;
+}
+
+.sidemore-options {
+  color: #0f1419;
+  font-weight: bold;
+}
+
+/* 用户侧边栏 */
+.user-sidebar{
+  width: 240px;
+  background-color: #f0f3f5; /* Slightly darker shade for sidebar */
+  border-right: 1px solid #e8e6e1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px;
+  gap: 2px;
+  height: 100vh;
+}
+.user-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.user-nav-item.active {
+  background-color: #e1e8ea;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+.user-nav-item:hover {
+  background-color: #e1e8ea;
+}
+
+ a { 
+  text-decoration:none;
+  color: rgb(55, 65, 81);
+  /* @apply text-gray-700; */
+ } 
+ /* a :hover{ 
+  text-decoration:none;
+  color: rgb(96, 165, 250);
+ }  */
+
+
+/* 手机端设置 */
+@media only screen and (max-width:768px) {
+body {
+  font-size: 0.9rem;
+}
+
+.sidebar {
+  width: 100%;
+  /* border-right: 1px solid #e8e6e1; */
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  padding: 5px 2px;
+  gap: 2px;
+  height: 90vh;
+  font-size: 0.8rem;
+  
+} 
+.user-sidebar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* background-color: #f0f3f5; */
+  background-color: white;
+  padding: 5px 2px;
+  gap: 2px;
+  height: 90vh;
+  font-size: 0.8rem;
+} 
+.nav-item {
+  display: flex;
+  align-items: center;
+  /* gap: 12px; */
+  padding: 2px 2px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+/* 任务栏 */
+.task-title {
+  font-size: 0.8rem;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  /* gap: 4px; */
+  padding: 4px 2px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.userdiv {
+  /* margin-bottom: -0.5rem; */
+  text-align: center;
+  margin-right: 2rem;
+}
+
+/* 用户头像 */
+.user-option {
+  margin-bottom: 40px;
+}
+
+.input-box-wrapper {
+  width: calc(100% - 5px);
+  /* padding: 10px 0; */
+  /* margin-bottom: 30px; */
+  border-radius: 8px;
+  padding: 15px 5px;
+  gap: 5px;
+}
+
+.input-carda {
+    width: calc(100% - 15px);
+    border-radius: 8px;
+    padding: 5px 5px;
+    gap: 5px;
+}
 }

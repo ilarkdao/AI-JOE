@@ -1,10 +1,10 @@
 <template>
-<div pt-5 px-5 lg:px-10>
-   <div v-if="methodFlag" textBox>
+<div>
+   <div v-if="methodFlag" class="card">
      <h3>您的余额</h3> 
-     <p text-4>{{ balance }} 积分</p>
+     <p text-4>{{ Balance }} 积分</p>
    </div> 
-   <div textBox>
+   <div class="card">
       <div v-if="methodFlag">
         <h3>充值方式</h3> 
       </div>  
@@ -33,7 +33,7 @@
    </div>
 
    <!-- 未完成的订单 -->
-   <div mt-4 v-if="orderFlag" textBox>
+   <div mt-4 v-if="orderFlag" class="card">
     <div v-if="order.status =='created'">
       <h3>您有未付款的充值</h3> 
       <div border-dashed border-1 p-4 mb-4> 
@@ -66,13 +66,9 @@ definePageMeta({
   middleware:["auth"]
 })
 
-// const token = useCookie('token')
-// const user = useCookie('user')
+const token = useCookie('token')
+const user = useCookie('user')
 // const balance = useCookie('balance')
-
-const token = useCookie('token', {maxAge: 60 * 60 * 24 * 30})
-const user = useCookie('user', {maxAge: 60 * 60 * 24 * 30})
-const balance = useCookie('balance', {maxAge: 60 * 60 * 6})
 
 const methodFlag = ref(false)
 const payMethod = useCookie('payMethod', {maxAge: 60 * 60})  //60分钟

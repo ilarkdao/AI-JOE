@@ -1,5 +1,5 @@
 <template>
-    <div class="pt-[50px]">
+    <div class="error-style">
         <n-result
             status="500"
             title="错误提示"

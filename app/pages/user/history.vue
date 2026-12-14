@@ -1,5 +1,5 @@
 <template>
-<div px-2 lg:px-20 pt-5 pb-8>
+<div class="card card-pay">
    <div text-center>
     <h2>用户帐单</h2>   
    </div>
@@ -12,31 +12,33 @@
         </div>
    </div>
    <!-- <div v-else>暂时还没有帐单记录</div> -->
-   <div text-center v-if="loadingFlag"><img :src="loading" alt="ai joe loading"></div>
+   <!-- <div text-center v-if="loadingFlag"><img :src="loading" alt="ai joe loading"></div> -->
+   <div class="loadtop" v-if="show"><n-spin size="large" /></div>
    <div text-center><n-button @click="more" v-if="moreFlag" strong secondary>更多</n-button></div>
 </div>
 </template>
 
 <script setup>
-import { NButton, createDiscreteApi } from "naive-ui"
-import loading from '/loading.gif'
+import { NButton, NSpin, createDiscreteApi } from "naive-ui"
+// import loading from '/loading.gif'
 let { message } = createDiscreteApi(["message"])
 const token = useCookie('token')
 definePageMeta({
   middleware:["auth"]
 })
 
-const history = ref(null)
-let temp = []
+const history = ref([])
+// let temp = []
 let skip = 20
 let skipNum = ref(0)
 let moreFlag = ref(false)
-let loadingFlag = ref(true)
+// let loadingFlag = ref(true)
+let show = ref(true)
 
 //获取订单
 const getHistory = async () => { 
   let { data, pending,  error } = await getHttp('/userapi/getBalancHistory/0', token.value)
-  console.log(666, "data", data)
+  show.value = false
   if(error.value) {
     message.error("失败！\n"+error.value.data, { duration: 5e3 })
     return
@@ -52,10 +54,10 @@ const getHistory = async () => {
     return
   }
   for (let i in data.value.history) {
-    temp.push(data.value.history[i])
+    history.value.push(data.value.history[i])
   }
-  history.value = temp
-  loadingFlag.value = false
+  // history.value = temp
+  // loadingFlag.value = false
   
   if(data.value.history.length < skip){
     moreFlag.value = false
@@ -68,7 +70,8 @@ if(process.client){
 }
 
 const more = async () => {
-  loadingFlag.value = true
+  // loadingFlag.value = true
+  show.value = true
   moreFlag.value = false
   skipNum.value += skip
   let { data,  error } = await getHttp('/userapi/getBalancHistory/'+skipNum.value, token.value)
@@ -78,10 +81,11 @@ const more = async () => {
   }
 
   for (let i in data.value.history) {
-    temp.push(data.value.history[i])
+    history.value.push(data.value.history[i])
   }
-  history.value = temp
-  loadingFlag.value = false
+  // history.value = temp
+  // loadingFlag.value = false
+  show.value = false
   moreFlag.value = true
 
   if(data.value.history.length < skip){

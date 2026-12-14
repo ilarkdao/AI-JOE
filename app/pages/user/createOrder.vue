@@ -1,49 +1,60 @@
 <template>
-<div px-2 lg:px-20 pt-5>
+<div>
    <div text-center>
     <h2>创建充值订单</h2> 
    </div>
-   <div flex mb-4 h-6 items-center justify-between> 
-      <p>选择充值金额：</p>
-      <n-space w-52vw lg:w-25vw>
-        <n-radio
-          :checked="checkedNum === '50'"
-          value="50"
-          name="basic-demo"
-          @change="handleChange"
-        >
-          ￥50
-        </n-radio>
-        <n-radio
-          :checked="checkedNum === '100'"
-          value="100"
-          name="basic-demo"
-          @change="handleChange"
-        >
-          ￥100
-        </n-radio>
-        <n-radio
-          :checked="checkedNum === '200'"
-          value="200"
-          name="basic-demo"
-          @change="handleChange"
-        >
-          ￥200
-        </n-radio>              
-      </n-space>
-   </div>
-   <div w-52vw lg:w-25vw>
-     <div mb-4>充值方式： {{ payMethod?.pay_method }}</div>
-     <div mb-4>充值帐户： {{ payMethod?.pay_account }}</div>
-   </div>
+   
+   <div class="card">
+    <div class="card-pay">
+      <div flex mb-4 h-6 > 
+          <p>充值金额：</p>
+          <n-space w-65vw lg:w-30vw>
+            <n-radio
+              :checked="checkedNum === '50'"
+              value="50"
+              name="basic-demo"
+              @change="handleChange"
+            >
+              ￥50
+            </n-radio>
+            <n-radio
+              :checked="checkedNum === '100'"
+              value="100"
+              name="basic-demo"
+              @change="handleChange"
+            >
+              ￥100
+            </n-radio>
+            <n-radio
+              :checked="checkedNum === '200'"
+              value="200"
+              name="basic-demo"
+              @change="handleChange"
+            >
+              ￥200
+            </n-radio>              
+          </n-space>
+      </div>
+      <div w-52vw lg:w-25vw>
+        <div mb-4>充值方式： {{ payMethod?.pay_method }}</div>
+        <div mb-4>充值帐户： {{ payMethod?.pay_account }}</div>
+      </div>
+      <n-button block mt-4 items-center type="primary" @click="submit">
+        确定充值
+      </n-button> 
 
-   <n-button block mt-4 items-center type="primary" @click="submit">
-     确定充值
-   </n-button> 
-   <div text-3>
-      <p>注：￥1 = 400 积分</p> 
-      <p>积分到帐会略有延迟</p>
-      <p>如积分超24小时还未到帐，则请反馈 larkio2021@gmail.com</p>
+      <!-- <div class="methodbutton">
+        <n-button type="primary" @click="submit">
+          确定充值
+        </n-button> 
+      </div> -->
+
+      <div text-4>
+          <p>注：￥1 = 400 积分</p> 
+          <p>积分到帐会略有延迟</p>
+          <p>如积分超24小时还未到帐，则请反馈 larkio2021@gmail.com</p>
+      </div>
+    </div>
    </div>
 
     <!-- <n-button block mt-4 items-center type="primary" @click="getOrder">

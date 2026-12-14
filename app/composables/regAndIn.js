@@ -39,7 +39,8 @@ export const loginApi = async (url, option) => {
       user.value = res.newUser
       // console.log(257, "user", user)
       message.success("登录成功", { duration: 5e3 })
-      navigateTo("/user/info")
+      // navigateTo("/user/info")
+      navigateTo("/")
     } else {
         let err = await response.text()
         message.error("错误！\n"+err, { duration: 5e3 })

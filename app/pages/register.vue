@@ -52,7 +52,7 @@ import metamaskLog from '/metamask.svg'
 let { message } = createDiscreteApi(["message"])
 
 definePageMeta({
-    layout:"logintem"
+    layout:"logintem" 
 })
 
 const formRef = ref(null)
@@ -124,7 +124,7 @@ let clickFlag = ref(false)
 const onSubmit = async ()=>{
     await formRef.value.validate()  //表格验证
     if(form.captureData == '' || form.captureData.length != 6){
-        message.error("请填入正确的验证码！", { duration: 5e3 })
+        message.error("请填入正确的验证码！", { duration: 3e3 })
         return  
     }
     clickFlag.value = true 

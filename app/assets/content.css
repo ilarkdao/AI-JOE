@@ -1,0 +1,101 @@
+
+/* 主内容区样式 */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  margin-top: 2rem;
+  flex-direction: column;
+  overflow-y: auto;
+  color: #606060;
+}
+
+/* 内容主体布局 */
+.content-container {
+  max-width: 70rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 20px;
+  /* background-color: antiquewhite; */
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  /* color: #111827; */
+  color: #1f2530;
+  margin-bottom: 8px;
+}
+
+.page-desc {
+  font-size: 1.1rem;
+  /* color: #9ca3af; */
+}
+
+.page-desc a {
+  color: #9ca3af;
+  text-decoration: underline;
+}
+
+.card {
+  width:90%;
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  padding: 24px;
+  margin: 0.5rem auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.card-pay{
+  width: 80%;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.methodbutton{
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.methodinput{
+  width: 30rem;
+  margin-right: 0.6rem;
+  cursor: pointer;
+  color: #666;
+  outline: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.paidimage{
+  text-align: center;
+}
+.paidimage img{
+  width: 15rem;
+}
+
+.user-namestyle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #111827;
+  margin-bottom: 24px;
+}
+
+
+/* 手机端设置 */
+@media only screen and (max-width:768px) {
+.card{
+ width: 90vw;
+}
+.card-pay{
+  width: 100%;
+}
+.methodinput{
+  width: 10rem;
+
+}
+}

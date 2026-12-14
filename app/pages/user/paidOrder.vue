@@ -1,26 +1,31 @@
 <template>
-<div px-2 lg:px-20 pt-5 v-if="order">
-   <!-- <div text-center>
+<div v-if="order">
+   <div text-center>
     <h2>扫码付款</h2>
-   </div> -->
-   <div text-center v-if="order.pay_method == 'alipay'"> 
-      <img src="https://ipfs.ilark.io/ipfs/QmZ65G2b9aNzTmWw4erG7GT127yoY6JczwNRe5noF7x3jx" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 50">
-      <img src="https://ipfs.ilark.io/ipfs/QmRhZmDMbaaJEekWdcaRWDieD7uyvZk4d7AttjEfmRyo16" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 100">
-      <img src="https://ipfs.ilark.io/ipfs/QmSoB4QCAGPtLJTgvYYzMxvRhhq7QSPiRERLXo9aVSDLGP" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 200">
    </div>
-   <div text-center v-else> 
-      <img src="https://ipfs.ilark.io/ipfs/QmXa4hG6dU8YfzWLHP6uB9x9X9bJz99cWu1RwrLZiFooHd" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 50">
-      <img src="https://ipfs.ilark.io/ipfs/QmcmR6W9ULEDDWGPiLc3Audj8H3np45L22VAEZ2LMEBwWv" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 100">
-      <img src="https://ipfs.ilark.io/ipfs/QmYtym3XpYtSVJWHh1GTDYyK2AxGxBnB4eMBFBAeoBsdMe" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 200">
-   </div>
+   <div class="card">
+      <div class="card-pay">
+        <div text-center v-if="order.pay_method == 'alipay'"> 
+            <img src="https://ipfs.ilark.io/ipfs/QmZ65G2b9aNzTmWw4erG7GT127yoY6JczwNRe5noF7x3jx" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 50">
+            <img src="https://ipfs.ilark.io/ipfs/QmRhZmDMbaaJEekWdcaRWDieD7uyvZk4d7AttjEfmRyo16" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 100">
+            <img src="https://ipfs.ilark.io/ipfs/QmSoB4QCAGPtLJTgvYYzMxvRhhq7QSPiRERLXo9aVSDLGP" h-100 lg:h-120 alt="ai joe" v-if="order.amount == 200">
+        </div>
+        <div class="paidimage" v-else> 
+            <img src="https://img.ilark.io/img/202601/1772868245114-zzq14.jpg" alt="ai joe" v-if="order.amount == 50">
+            <img src="https://img.ilark.io/img/202601/1772868249879-j2zdj.jpg" alt="ai joe" v-if="order.amount == 100">
+            <img src="https://img.ilark.io/img/202601/1772868254458-f4qnj.jpg" alt="ai joe" v-if="order.amount == 200">
+        </div>
 
-  <div my-2 text-center>
-    请注意使用此帐户支付： {{ order?.pay_account }}
+        <div m-y-4 text-center>
+          请注意使用此帐户支付： {{ order?.pay_account }}
+        </div>
+        <div class="methodbutton">
+          <n-button  type="warning" @click="confirmPaid">
+            请先扫码付款后再确定
+          </n-button> 
+        </div>
+      </div>
   </div>
-
-  <n-button block mt-4 items-center type="warning" @click="confirmPaid">
-     请先扫码付款后再确定
-  </n-button> 
 </div>
 </template>
 

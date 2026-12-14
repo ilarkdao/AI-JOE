@@ -1,43 +1,49 @@
 <template>
-<div px-2 lg:px-10 pt-5>
+<div>
    <div text-center>
     <h2 v-if="tokenX == 'usdtbase'">Base 网络</h2> 
     <h2 v-else>Polygon 网络</h2> 
    </div>
-   <div flex mb-4 h-6 items-center justify-between>
-      <p>充值币种：</p>
-      <div w-52vw lg:w-30vw>
-        {{ tokenView }}
+   
+   <div class="card">
+    <div class="card-pay">
+      <div flex mb-4 h-6 items-center justify-between>
+          <p>充值币种：</p>
+          <div w-52vw lg:w-30vw>
+            {{ tokenView }}
+          </div>
       </div>
-   </div>
-   <div flex mb-4 h-6 items-center justify-between>
-      <p>充值金额：</p>
-      <div w-52vw lg:w-30vw>
-        <n-input 
-          v-model:value="amount"
-          placeholder="请输入金额"
-        />
+      <div flex mb-4 h-6 items-center justify-between>
+          <p>充值金额：</p>
+          <div w-52vw lg:w-30vw>
+            <n-input 
+              v-model:value="amount"
+              placeholder="请输入金额"
+            />
+          </div>
       </div>
-   </div>
-   <!-- <div flex mb-4 h-6 items-center justify-between>
-      <p>可得积分：</p>
-      <div w-52vw lg:w-30vw>
-        <n-input 
-          v-model:value="jifen"
-        />
+      <!-- <div flex mb-4 h-6 items-center justify-between>
+          <p>可得积分：</p>
+          <div w-52vw lg:w-30vw>
+            <n-input 
+              v-model:value="jifen"
+            />
+          </div>
+      </div> -->
+      <div text-center v-if="clickFlag"><img :src="loading" alt="aijoe loading"></div>
+      <div class="methodbutton">
+        <n-button type="primary"  :disabled='clickFlag' @click="submit">
+          确定充值
+        </n-button> 
       </div>
-   </div> -->
-   <div text-center v-if="clickFlag"><img :src="loading" alt="aijoe loading"></div>
-   <n-button block mt-4 items-center type="primary" :disabled='clickFlag' @click="submit">
-     确定充值
-   </n-button> 
-  <div text-3 > 
-      <p><strong>注意：</strong></p> 
-      <p>1 USDT = 2860积分， 最小充值金额 1 USDT。</p> 
-      <p>Base / Polygon 网络是即时到帐的！如积分超24小时还未到帐，则请反馈 larkio2021@gmail.com </p>
-      <p><a target="_blank" href="https://doc.ilark.io/basein.html">-> 参考文档</a></p>
+      <div text-4> 
+          <p><strong>注意：</strong></p> 
+          <p>1 USDT = 2664积分， 最小充值金额 1 USDT。</p> 
+          <p>Base / Polygon 网络是即时到帐的！如积分超24小时还未到帐，则请反馈 larkio2021@gmail.com </p>
+          <p><a target="_blank" href="https://doc.ilark.io/basein.html">-> 参考文档</a></p>
+      </div>
+    </div>
   </div>
-
 </div>
 </template>
  
@@ -47,7 +53,7 @@ import loading from '/loading.gif'
 import { NInput, NButton, createDiscreteApi } from "naive-ui"
 let { message } = createDiscreteApi(["message"])
 const token = useCookie('token')
-const balanceX = useCookie('balance', {maxAge: 60 * 60 * 6})  //6小时 
+// const balanceX = useCookie('balance', {maxAge: 60 * 60 * 6})  //6小时 
 
 definePageMeta({
   middleware:["auth"]
@@ -162,12 +168,23 @@ const submit = async () => {
       hash: tx.hash
     } 
     let { data,  error } = await postHttp('/base/btokenin', body, token.value)
+    amount.value = ''
+    clickFlag.value = false
     // let { data,  error } = await postHttp('/basein', body) 测试
     if(error.value) {
       message.error("失败！\n"+error.value, { duration: 5e3 })
       clickFlag.value = false
       return
     }
+    if(data.value){
+      //更新余额
+      await sleep()
+      const response = await fetchUrlGet(baseURL+'/getBalance', token.value)
+      if(response.ok){
+        let res = await response.json()
+        Balance.value = res.balance
+      }
+    } 
   } else { 
     //polygon
     let body = {
@@ -175,28 +192,27 @@ const submit = async () => {
       hash: tx.hash
     } 
     let { data,  error } = await postHttp('/polygon/tokenin', body, token.value)
+    amount.value = ''
+    clickFlag.value = false
     // let { data,  error } = await postHttp('/polygonin', body) 测试
     if(error.value) {
       message.error("失败！\n"+error.value, { duration: 5e3 })
-      clickFlag.value = false
       return
-    }
+    }  
+    if(data.value){
+      //更新余额
+      await sleep()
+      const response = await fetchUrlGet(baseURL+'/getBalance', token.value)
+      if(response.ok){
+        let res = await response.json()
+        Balance.value = res.balance
+      }
+    } 
   }
-  
-  //更新余额
-  message.success("充值成功！", { duration: 5e3 })
 
-  let { data:dataX,  error } = await getHttp('/getBalance', token.value)
-  // console.log(69339, "balance", dataX, dataX.value)
-  balanceX.value = dataX.value?.balance
-  amount.value = ''
-  clickFlag.value = false
-
-
-  //刷新页面
-  // await sleep() 
-  // let router = useRouter()
-  // router.go(0)
+ 
+  message.success("充值成功！", { duration: 3e3 })
+ 
 }
 
 </script>

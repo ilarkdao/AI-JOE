@@ -1,37 +1,51 @@
 // uno.config.ts
 import {
-    defineConfig, presetAttributify, presetIcons,
-    presetTypography, presetUno, presetWebFonts,
-    transformerDirectives, transformerVariantGroup
-  } from 'unocss'
+  defineConfig,
+  presetAttributify,
+  presetIcons,
+  presetTypography,
+  presetWebFonts,
+  presetWind3,
+  transformerDirectives,
+  transformerVariantGroup
+} from 'unocss'
+
   
-  export default defineConfig({
-    rules: [
-      //
-    ],
-    shortcuts: {
-      'containerX': 'w-[95%] mx-auto text-4.4 lg:w-[85%]',
-      'subContainer': 'w-full mx-auto text-3.6 lg:w-[65%]',
-      'textBox': 'shadow-sm shadow-slate rounded-4 px-4 py-2 mb-4'
-    },
-    theme: {
-      colors: {
+export default defineConfig({
+  content: {
+    filesystem: [
+      'pages/**/*.vue',
+      'components/**/*.vue',
+      'layouts/**/*.vue',
+      'composables/**/*.js',
+    ]
+  },
+  // 可选：per-module 模式，部分 HMR 异常场景改善
+  mode: 'per-module',
+  rules: [
+    //
+  ],
+  shortcuts: {
+   
+  },
+  theme: {
+    colors: {
+      // ...
+    }
+  },
+  presets: [
+    presetWind3(),
+    presetAttributify(),
+    presetIcons(),
+    presetTypography(),
+    presetWebFonts({
+      fonts: {
         // ...
-      }
-    },
-    presets: [
-      presetUno(),
-      presetAttributify(),
-      presetIcons(),
-      presetTypography(),
-      presetWebFonts({
-        fonts: {
-          // ...
-        },
-      }),
-    ],
-    transformers: [
-      transformerDirectives(),
-      transformerVariantGroup(),
-    ],
-  })
+      },
+    }),
+  ],
+  transformers: [
+    transformerDirectives(),
+    transformerVariantGroup(),
+  ]
+})

@@ -1,30 +1,38 @@
 # AI·JOE，人工智能助手
 
 ## 官网
-![aijoe](https://img.ilark.io/img/202511/1762351376690-1dz94.jpg)
-
+![joeindex.jpg](https://img.ilark.io/img/202601/1797214399628-zzx6b.jpg)
 [https://ai.ilark.io](https://ai.ilark.io)
 
 ## 简介
-AI·Joe，人工智能助手，辅助工作流。它是基于多个语言模型和开发框架， 比如：Openai API、Google Gemini、Google PaLM2 Chat、Meta Llama、Yi 34B Chat、 Stable Diffusion、LangChain等。致力于打造优秀的人工智能助手和自动化的工作流程。 它开箱即用，对具体的应用场景和参数都做了调优。 在不断升级的过程中，将迎来更加智能化的未来！
+AI·Joe, 以用户为中心、基于任务驱动和Agents编排的智能助手设计。
+开箱即用，对具体的应用场景和参数都做了调优。在不断升级的过程中，将迎来更加智能化的未来。
 
-
-
+ 
 ## 项目本地运行
 ```
 yarn install
 yarn dev
-http://localhost:3000
+
+浏览器：http://localhost:3000
 ```
 
-## V11更新
-2025.11.2  全面接入加密系统: MetaMask登录和USDT充值
+## V13更新
+- 2026.12.14 基于Agents编排设计和UI更新
 
-## V10更新
-2025.7.18 上线Agent, 智能体集成了网络搜索、爬虫、代码解释器等功能，擅长解决一些复杂的问题。
+##  V12更新
+- 2026.5.18 更新GPT-5.5和DeepSeek V4 Flash等
+
+## V11更新
+- v11.0 2025.11.2 全面接入加密系统: MetaMask登录和USDT充值
+- v11.2 增加DeepSeek V3.2，Qwen，GPT-5.1和Gemini 3 Pro
+- v11.3 增加GPT-5.2和通义千问 Qwen-Image
+
+##  V10更新
+- 上线Agent, 增加Grok 4、Claude Sonnet 4模型
 
 ## V9更新
-2025.2.24 v9.0  
+v9.0  2025.2.24
 - AI·Joe此次增加视觉图像功能，可以上传图片后与图片交互，图片转文字，图片转prompt，以及网页截图转前端代码！
 - 删除了加密充值功能模块。
 - 删除了社区Meme版块。
@@ -32,7 +40,7 @@ http://localhost:3000
 v9.1  - 迁移至Nuxt 4
 
 ## V8更新
-- v8.0 AI·Joe此次增加了社区Meme版块。Meme是新的注意力经济，它将小伙伴们紧密相连，同时也向外部扩散。
+- v8.0  2024.11.4 AI·Joe此次增加了社区Meme版块。Meme是新的注意力经济，它将小伙伴们紧密相连，同时也向外部扩散。
 - v8.1 AI·Joe此次新增支持社区$Slime 和 $AIJoe充值。
 
 ## V7更新
@@ -46,8 +54,8 @@ v9.1  - 迁移至Nuxt 4
 
 ## V5更新
 - AI·Joe此次更新了GPT-4 Turbo、GPT-3.5 Turbo。有更新的数据集（2023年4月），更快的速度，更长的上下文和更便宜的价格。
-增加了DALL·E3图像模型，弃用了DALL·E2。
-增加了Google: PaLM2 Chat模型，弃用了Claude v2。
+- 增加了DALL·E3图像模型，弃用了DALL·E2。
+- 增加了Google: PaLM2 Chat模型，弃用了Claude v2。
 
 ## V4更新
 - AI·Joe此次增加了诸多大语言模型： GPT-4、Claude v2、Code Llama Instruct。

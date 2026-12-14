@@ -1,15 +1,15 @@
 export const baseURL = "https://api.ilark.io"
 // export const baseURL = "http://localhost:6200"
 
-//设置语言模型
-export const llms = "joe-llms7"
+//设置agent type
+export const agentTypes = "agent-types"  
+export const skillTypes = "skill-types"  
 
-//设置视觉模型
-export const vllms = "joe-vllms1"
+//设置图像模型
+export const imageType = "image-types"
 
-//对话中最大的中文和英文长度
-export const max_zh_length = 1600
-export const max_en_length = 11000
+//实时积分余额
+export const Balance = ref(0)
 
 const option = {
   method: "POST",
@@ -31,8 +31,34 @@ export const postHttp = async (url, body, token) => {
   return await useFetch(url, obj)
 }
 
-//查询余额
+
 export const getHttp = async (url, token) => {
   getOption.headers.Authorization = 'Bearer ' + token
   return await useFetch(url, getOption)
 }
+
+
+export const fetchUrlGet = async (url, token) =>{
+  let dataObj = {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+  }}
+  return await fetch(url, dataObj) 
+}
+
+export const fetchUrlPost = async (url, token, body) => {
+  let dataObj = {
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+      },
+      body: body
+  }
+  return await fetch(url, dataObj)
+}
+  
+
+

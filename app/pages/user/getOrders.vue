@@ -1,5 +1,5 @@
 <template>
-<div px-2 lg:px-20 pt-5>
+<div>
   <!-- Polygon充值记录 -->
    <div v-if="polygonhistory">
     <div text-center>

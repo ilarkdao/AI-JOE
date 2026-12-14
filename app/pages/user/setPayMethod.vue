@@ -1,51 +1,53 @@
 <template>
-<div px-2 lg:px-10 pt-5>
-   <div text-center>
+<div>
+   <div text-center m-b-8>
     <h2>设置充值方式</h2> 
    </div>
-   <div flex mb-4 h-6 items-center justify-between>
-      <p>选择充值方式：</p>
-      <n-space vertical w-52vw lg:w-30vw>
-         <n-select v-model:value="method" :options="options" />
-      </n-space> 
-   </div>
-   <div flex mb-4 h-6 items-center justify-between v-if="method == 'wechatpay'">
-      <p>付款帐户名：</p>
-      <div w-52vw lg:w-30vw>
-        <n-input 
-          v-model:value="account"
-          placeholder="请输入微信付款帐户名"
-        />
+   <div class="card">
+    <div class="card-pay">
+      <div flex mb-4 h-6 items-center justify-between>
+          <p>选择充值方式：</p>
+          <n-space vertical class="methodinput">
+            <n-select v-model:value="method" :options="options" />
+          </n-space> 
       </div>
-   </div>
-   <div flex mb-4 h-6 justify-center items-center  v-if="method != 'wechatpay'">
-      <div mt-6>
-        <img
-          width="70"
-          height="50" 
-          :src="metamaskLog" alt="ai joe" 
-        />
+      <div flex mb-4 h-6 items-center justify-between v-if="method == 'wechatpay'">
+          <p>付款帐户名：</p>
+          <div class="methodinput">
+            <n-input 
+              v-model:value="account"
+              placeholder="请输入微信付款帐户名"
+            />
+          </div>
       </div>
-      <div>
-        <n-button mt-4 items-center type="primary" @click="submit" :disabled='clickFlag'>
-          连接MetaMask钱包
+      <div flex mb-4 h-6 justify-center items-center  v-if="method != 'wechatpay'">
+          <div mt-6>
+            <img
+              width="70"
+              height="50" 
+              :src="metamaskLog" alt="ai joe" 
+            />
+          </div>
+          <div>
+            <n-button mt-4 items-center type="primary" @click="submit" :disabled='clickFlag'>
+              连接MetaMask钱包
+            </n-button>
+          </div>
+      </div>
+      <div v-else class="methodbutton">
+        <n-button type="primary" @click="submit" :disabled='clickFlag'>
+          确认提交
         </n-button>
       </div>
-   </div>
-   <div v-else>
-    <n-button block mt-4 items-center type="primary" @click="submit" :disabled='clickFlag'>
-      确认提交
-    </n-button>
-   </div>
- 
-   
-   <div my-8 h-6 text-red-500 v-if="method == 'wechatpay'">
-      <p>特别注意：此处的帐户名是微信支付的账户！
-      </p>
-   </div>
-   <div my-8 h-6  text-red-500 v-else>
-    <p>特别注意： Base / Polygon网络充值要先安装好MetaMask钱包，切换到相应的主网，并有相应的token。 </p>
-    <p><a target="_blank" href="https://doc.ilark.io/basein.html">-> 参考文档</a></p>
+      <div my-8 h-6 text-red-500 v-if="method == 'wechatpay'">
+          <p>特别注意：此处的帐户名是微信支付的账户！
+          </p>
+      </div>
+      <div my-8 h-6  text-red-500 v-else>
+        <p>特别注意： Base / Polygon网络充值要先安装好MetaMask钱包，切换到相应的主网，并有相应的token。 </p>
+        <p><a target="_blank" href="https://doc.ilark.io/basein.html">-> 参考文档</a></p>
+      </div>
+    </div>
    </div>
 
 </div>
@@ -56,7 +58,7 @@ import metamaskLog from '/metamask.svg'
 import { NSpace, NSelect, NInput, NButton, createDiscreteApi } from "naive-ui"
 let { message } = createDiscreteApi(["message"])
 const token = useCookie('token')
-// const token = useCookie('token', {maxAge: 60 * 60 * 24 * 30})
+
 definePageMeta({
   middleware:["auth"]
 })

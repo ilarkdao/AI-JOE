@@ -1,206 +1,102 @@
 <template>
-  <div class="subContainer">
-		<div id="app2">  
-			<div id="chat_container"></div>  
+<main class="main-content">
+  <!-- Central Hero/Chat Area -->
+  <section class="chat-container">
+    <h1 class="welcome-title">
+      {{ $t('slogan')}}
+    </h1>
 
-      <!-- 模型 -->
-      <div flex items-center> 
-        <div w-25 flex items-center>
-          <p mr-2>预设模型 </p> 
-          <n-popover trigger="hover" >
-            <template #trigger>
-              <div class="i-mdi-alpha-i-circle" hidden lg:flex/>
-            </template>
-            <span>选择合适的语言模型有利于更为精准的结果</span>
-          </n-popover>
+    <div class="input-box-wrapper">
+      <div class="input-carda">
+        <textarea class="chat-input" rows="2" 
+                  :placeholder="$t('startTask')" 
+                  v-model="prompt" :disabled='clickFlag'
+                  @keydown.enter="handleEnterEvent"
+        ></textarea>
+        
+        <div class="input-actions">
+          <div class="tool-icons">
+            <!-- 切换agent -->
+            <AgentType ref="AgentRef" class="agenttype"></AgentType>
+            <!-- <button class="icon-btn" title="添加附件">➕</button>
+            <button class="icon-btn" title="网络搜索">🌐</button>
+            <button class="icon-btn" title="深度思考">🧠</button>
+            <button class="icon-btn" title="提示词">💡</button> -->
+          </div>
+          
+          <div class="agentbutton"> 
+            <button class="send-btn" :title="$t('submit')" @click="submit" :disabled='clickFlag'>
+              <img src="@/assets/img/send.svg" h-7 alt="send" />
+            </button>
+          </div>
+
         </div>
-        <Models ref="ModelRef"></Models> 
-      </div> 
-
-			<form>
-				<textarea name="prompt" rows="2" cols="1" placeholder="请输入你的问题..." :disabled='clickFlag'></textarea>
-				<button @click="submit" :disabled='clickFlag'><img src="@/assets/img/send.svg" alt="send" /></button>		
-			</form>
-		</div>
-
-  </div>
+      </div>
+    </div>
+  </section>
+</main>
 </template>
  
 <script setup>
-import { NPopover, createDiscreteApi } from "naive-ui"
+import { NButton } from 'naive-ui'
+import { createDiscreteApi } from "naive-ui"
 let { message } = createDiscreteApi(["message"])
-import "@/assets/style.css"
-import user from "@/assets/img/user.svg"
-import bot from "@/assets/img/bot.png"
+
+const prompt = ref(null)
 const token = useCookie('token')
-useHead({
-  title:"AI·Joe，辅助工作流"
-})
-const loadingStripe = (uniqueId) => {
-    return (
-        `<span style='font-size: 20px;color: #191970;' id=${uniqueId}></span>`
-    )
-}
-const chatStripe = (isAi, value, uniqueId) => {
-  return (
-    `
-      <div class="wrapper ${isAi && 'ai'}">
-          <div class="chat">
-              <div class="profile">
-                  <img 
-                    src=${isAi ? bot : user} 
-                    alt="${isAi ? 'bot' : 'user'}" 
-                  />
-              </div>
-              <div class="message" id=${uniqueId}>${value}</div>
-          </div>
-      </div>
-    `
-  )
-}
+const useTitle = useState('useTitle')
+const clickFlag = ref(false)
 
-// 切换模型
-let ModelRef = ref(null)
+// 切换agent
+const AgentRef = ref(null)
 
-let clickFlag = ref(false)
-let prompt = ref('')
-let history = []
-let round = 1
-const submit = async(e) => {	
-  e.preventDefault()
+
+const submit = async() => {
   if(!token.value){
-    message.error("您尚未登录， 呜呜~~", { duration: 5e3 })
+    message.error("您尚未登录， 呜呜~~", { duration: 3e3 })
+    return
+  }
+  if(prompt.value == null){
+    message.error("文本不能为空！", { duration: 3e3 })
     return
   }
 
-  let model = ModelRef.value.defaultModel
-  // console.log(122, "model", model) 
-  //更新model 如果与前值不同，就重新赋值
-  let setModel = localStorage.getItem(llms)
-  if(model != setModel){
-    localStorage.setItem(llms, model)
-    // console.log(899, "set model", model)
-  }
-  
-  let form = document.querySelector('form')
-  let chatContainer = document.querySelector('#chat_container')
-  
-  let data = new FormData(form)
-  let ask = data.get('prompt')
-
-  if(ask == ''){
-    message.error("文本不能为空！", { duration: 5e3 })
-    return
-  }
-  // 先判断是不是中文 ，如果中文长度过长，则截取最后两轮
-  if(round > 1){
-    let str = JSON.stringify(history)
-    let isChinese = /.*[\u4e00-\u9fa5]+.*$/.test(ask) 
-    // console.log(256, "isChinese", isChinese, ask)
-    if(isChinese && str.length > max_zh_length){
-      history = history.slice(-4)
-    }
-    if(!isChinese && str.length > max_en_length){
-      history = history.slice(-4)
-    }
-    // console.log(322, "history", history, "round", round, "str.length", str.length)
-  }
-
+  const title = prompt.value.substring(0, 10)
+  const taskId = crypto.randomUUID()
   clickFlag.value = true
-  // user's chatstripe
-  chatContainer.innerHTML += chatStripe(false, data.get('prompt'))
-  
-  //to clear the textarea input 
-  form.reset()
-  
-  //bot's chatstripe
-  const uniqueId = generateUniqueId()
-  chatContainer.innerHTML += chatStripe(true, " ", uniqueId)
-  
-  //loading
-  const uniqueIdX = generateUniqueId()
-  chatContainer.innerHTML += loadingStripe(uniqueIdX)
-  
-  // specific message div
-  const messageDiv = document.getElementById(uniqueId)
-  
-  // const loading = document.getElementById('loadingTs')	
-  const loading = document.getElementById(uniqueIdX)
-  loading.textContent = ''
-  let loadInterval = setInterval(() => {
-      // Update the text content of the loading indicator
-      loading.textContent += '...'
-        
-      // If the loading indicator has reached 15 dots, reset it
-      if (loading.textContent === '...............') {
-          loading.textContent = '...'
-      }
-  }, 300)
+  useTitle.value = prompt.value
+  console.log(236, "taskId:", taskId, title) //14bc502b-3d63-45cf-9d52-e8a692392d8a
 
-  // to focus scroll to the bottom
-  chatContainer.scrollTop = chatContainer.scrollHeight
-      
-  history.push({role: "user", content: ask})
-  // console.log(5668, "history", history)
-  let dataObj = {
-      method: 'POST',
-      headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token.value
-      },
-      body: JSON.stringify({
-          model: model,
-          query: history,
-          temperature: 0.2
-      })
+  let agent = AgentRef.value.defaultAgent 
+  //更新agent默认值
+  let setAgent = localStorage.getItem(agentTypes)
+  if(agent != setAgent){
+    localStorage.setItem(agentTypes, agent)
+    // console.log(263, "set agent", agent)
   }
-
-  const response = await fetch(baseURL+'/streaming', dataObj)
-  messageDiv.innerHTML = " "
-  if (response.ok) {	
-      let i = 0
-      let getStream = function (reader) {
-          return reader.read().then(function (result) {
-            // 如果数据已经读取完毕，直接返回
-            if (result.done) {
-              clickFlag.value = false
-              clearInterval(loadInterval)  
-              loading.textContent = ''
-              history.push({ 'role': 'assistant', 'content': messageDiv.innerHTML})
-              // console.log(677, "history", history)
-              return
-            }
-            // 取出本段数据（二进制格式）
-            let chunk = result.value
-            // console.log(1267, chunk, typeof chunk)  //unit8array object
-            let text = utf8ArrayToStr(chunk)
-            if(i === 0){
-              text = text.replace(/\\n/g,'')  //去除首段换行
-            } else{
-              text = text.replace(/\\n/g,'<br/>')  //替换换行符
-            }
-            text = text.replace(/\*/g,'')  //去除 *
-            text = text.replace(/\#/g,'')  //去除 #
-            // 将本段数据追加到网页之中
-            messageDiv.innerHTML += text
-            chatContainer.scrollTop = chatContainer.scrollHeight
-            i ++
-            // 递归处理下一段数据
-            return getStream(reader)
-          })
-      }
-      getStream(response.body.getReader())
-
-      round ++
-  } else {
-      const err = await response.text()
-      clickFlag.value = false
-      clearInterval(loadInterval)  
-      loading.textContent = ''
-      messageDiv.innerHTML = "Something went wrong"
-      message.error("错误！\n"+err, { duration: 5e3 })
+  
+  let body = {
+    taskId: taskId,
+    title: title,
+    type: "agent"
   }
-      
+  let { data,  error } = await postHttp('/taskapi/createtask', body, token.value)
+  if(error.value) {
+    message.error("失败！\n"+error.value, { duration: 3e3 })
+    clickFlag.value = false
+    return
+  }
+   
+  let isFirst = 1  //是否首次进入，1 - 2
+  navigateTo({ path: '/agent/'+taskId+'/'+isFirst})
 }
 
+// 监听回车事件
+const handleEnterEvent = (e) => {
+    if (e.key === "Enter" && prompt.value) {
+      //  console.log(5689, e.key, prompt.value)
+       e.preventDefault() // 阻止换行
+        submit()
+    }
+}
 </script>

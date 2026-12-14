@@ -1,0 +1,247 @@
+/* 主内容区域样式 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f7;
+    position: relative;
+    height: 100vh;
+}
+
+/* 顶部导航栏 */
+.top-bar {
+    height: 60px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 24px;
+    gap: 12px;
+    flex-shrink: 0;
+    background-color: #f9f9f7;
+    z-index: 10;
+}
+
+.top-badge {
+    background-color: #eee;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #555;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+    background: #f0eee9;
+    padding: 4px 10px;
+    border-radius: 16px;
+}
+
+.user-avatar {
+    width: 24px;
+    height: 24px;
+    background-color: #c7d2fe;
+    border-radius: 50%;
+}
+
+/* 聊天滚动区域 */
+#chat_container {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 auto;
+  margin-bottom: 168px;
+  padding: 20px 0 60px 0;  /* 底部留出空间给固定输入框 */
+  max-width: 1150px;
+  width: 100%;
+
+  /* overflow-y: scroll; */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* -ms-overflow-style: none; */
+  /* scrollbar-width: none; */
+  /* scroll-behavior: smooth;  */
+  /* align-items: center; */
+  /* background-color: rgb(139, 134, 134); */
+}
+/* hides scrollbar */
+#chat_container::-webkit-scrollbar {
+  display: none;
+}
+
+.wrapper {
+  width: 98%;
+  padding: 7px;
+}
+.ai {
+  /* background: #ebf0f1; */
+  /* background: #f3f4f6;  */
+  /* background: #f5f3ed;  */
+  background-color: #ffffffe7;
+  /* padding: 0.5rem 0; */
+
+}
+.chat {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 5px;	
+}
+
+.copyButton{
+  text-align: right;
+  margin: -0.5rem 2rem;
+  cursor: pointer;
+  /* border: 1px solid transparent; */
+  gap: 6px;
+  transition: opacity 0.2s;
+  background-color: transparent;
+}
+
+
+/* .profile {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+} */
+.message {
+  flex: 1;
+  max-width: 100%;
+  margin: 5px; 
+  overflow-x: scroll;
+  /*
+   * white space refers to any spaces, tabs, or newline characters that are used to format the CSS code
+   * specifies how white space within an element should be handled. It is similar to the "pre" value, which tells the browser to treat all white space as significant and to preserve it exactly as it appears in the source code.
+   * The pre-wrap value allows the browser to wrap long lines of text onto multiple lines if necessary.
+   * The default value for the white-space property in CSS is "normal". This tells the browser to collapse multiple white space characters into a single space, and to wrap text onto multiple lines as needed to fit within its container.
+  */
+    /* white-space: pre-wrap;  */
+  -ms-overflow-style: none;
+  scrollbar-width: none;  
+  
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 使用较小的 gap 代替大 margin */
+}
+
+/* hides scrollbar */
+.message::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* 图像生成 */
+.image-content {
+    flex: 1;
+    display: flex;
+    width: 46rem;
+    flex-direction: column;
+    margin: 0 auto;
+    overflow-y: auto;
+    padding-bottom: 15rem;
+}
+.imagebox{
+  display: flex;
+  width: 100;
+  background-color: #ffffffe7;
+}
+.ai-img{
+  background-color: #ffffffe7;
+  display: flex;
+}
+.ai-img img{
+  padding: 0.6rem;
+}
+
+
+/* 底部固定输入框区域 */
+.input-area-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, #f9f9f7 70%, rgba(249,249,247,0));
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none; /* 让渐变背景不阻挡点击，子元素重新开启 */
+}
+
+.input-card {
+    max-width: 780px;
+    width: calc(100% - 40px);
+    background-color: #ffffff;
+    border: 1px solid #e0ded9;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.input-placeholder {
+    width: 100%;
+    /* color: #999999; */
+    color: #747474;
+    border: none;
+    outline: none;
+    resize: none;
+}
+.input-placeholder:disabled {
+  cursor: not-allowed;
+}
+.loadtop{
+  margin: 1.5rem auto;
+  text-align: center;
+}
+.loadcenter{
+  margin: 16rem auto;
+  /* margin: auto auto; */
+  text-align: center;
+}
+
+/* 手机端设置 */
+@media only screen and (max-width:768px) {
+/* 底部固定输入框区域 */
+.input-area-wrapper {
+  width: calc(100% - 5px);
+  padding: 10px 0;
+  margin-bottom: 95px;
+}
+
+.input-card {
+    width: calc(100% - 15px);
+    border-radius: 8px;
+    padding: 5px 5px;
+    gap: 5px;
+}
+
+/* 图像生成 */
+.image-content {
+  width: 100vw;
+  padding-bottom: 15rem;
+}
+.imagebox{
+  display: block;
+}
+.ai-img img{
+  height:15rem;
+}
+
+}
+
